@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A0A0A"/>
+      <stop offset="55%" stop-color="#191616"/>
+      <stop offset="100%" stop-color="#0A0A0A"/>
+    </linearGradient>
+    <radialGradient id="dent" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <path d="M0 370 Q 340 245 400 305 T 800 345" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" fill="none"/>
+  <circle cx="400" cy="300" r="68" fill="url(#dent)"/>
+  <text x="50%" y="46%" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.82" font-family="sans-serif" font-size="26" font-weight="700" letter-spacing="2">ANTES · TRABAJO 02</text>
+  <text x="50%" y="54%" text-anchor="middle" fill="#A3A3A3" fill-opacity="0.75" font-family="sans-serif" font-size="16">Capot / Guardabarros (foto antes)</text>
+</svg>

@@ -40,19 +40,38 @@ document.addEventListener("DOMContentLoaded", () => {
     el.textContent = SITE_CONFIG.brandName;
   });
 
-  // 3. Navbar: fondo con blur al scrollear + Parallax suave en el Hero
+  // 3. Navbar: fondo con blur al scrollear + Parallax suave (Hero y galerías)
   const header = document.querySelector(".site-header");
   const heroBg = document.querySelector(".hero-bg");
+  const galleryItems = document.querySelectorAll(".gallery-item");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let ticking = false;
 
   const updateOnScroll = () => {
     const y = window.scrollY;
+    const vh = window.innerHeight;
+
     if (header) {
       header.classList.toggle("scrolled", y > 24);
     }
-    if (heroBg && y < window.innerHeight * 1.2) {
-      heroBg.style.transform = `translate3d(0, ${y * 0.28}px, 0)`;
+
+    if (!prefersReducedMotion) {
+      if (heroBg && y < vh * 1.2) {
+        heroBg.style.transform = `translate3d(0, ${y * 0.28}px, 0)`;
+      }
+
+      galleryItems.forEach((item) => {
+        const rect = item.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < vh) {
+          const img = item.querySelector("img");
+          if (!img) return;
+          const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+          const offset = progress * -24;
+          img.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.12)`;
+        }
+      });
     }
+
     ticking = false;
   };
 
@@ -92,4 +111,24 @@ document.addEventListener("DOMContentLoaded", () => {
       link.addEventListener("click", () => toggleMenu(false));
     });
   }
+
+  // 5. Botón Antes / Después en Trabajos reales
+  document.querySelectorAll(".ba-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const media = btn.closest(".gallery-media");
+      const img = media ? media.querySelector("img") : null;
+      if (!img) return;
+
+      const isShowingAfter = btn.dataset.state === "after";
+      const nextState = isShowingAfter ? "before" : "after";
+      const nextSrc = isShowingAfter ? img.dataset.before : img.dataset.after;
+
+      if (nextSrc) {
+        img.src = nextSrc;
+      }
+
+      btn.dataset.state = nextState;
+      btn.setAttribute("aria-pressed", String(nextState === "after"));
+    });
+  });
 });
