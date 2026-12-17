@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A0A0A"/>
+      <stop offset="55%" stop-color="#141414"/>
+      <stop offset="100%" stop-color="#0A0A0A"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <path d="M0 372 Q 400 252 800 348" stroke="url(#shine)" stroke-width="2" fill="none"/>
+  <path d="M0 408 Q 400 288 800 384" stroke="url(#shine)" stroke-width="1" fill="none"/>
+  <text x="50%" y="48%" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.72" font-family="sans-serif" font-size="27" font-weight="600" letter-spacing="2">PULIDO + SELLADO UV</text>
+  <text x="50%" y="56%" text-anchor="middle" fill="#A3A3A3" fill-opacity="0.6" font-family="sans-serif" font-size="16">Reemplazar por foto real</text>
+</svg>

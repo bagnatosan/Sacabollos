@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mockups de Color &amp; Parallax — Sacabollos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --bg-alt: #141417;
+      --card: #1A1A1E;
+      --text: #FFFFFF;
+      --muted: #A3A3A3;
+      --border: rgba(255, 255, 255, 0.12);
+      --wa: #25D366;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 10, 10, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toolbar-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-right: 6px;
+    }
+
+    .palette-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .palette-btn:hover,
+    .palette-btn.active {
+      border-color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    /* Demo Hero con Parallax */
+    .demo-hero {
+      position: relative;
+      height: 75vh;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 0 20px;
+    }
+
+    .demo-hero-bg {
+      position: absolute;
+      inset: -15% 0;
+      background: url('assets/hero.svg') center/cover no-repeat;
+      will-change: transform;
+      z-index: 0;
+    }
+
+    .demo-hero-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, var(--bg) 100%);
+      z-index: 1;
+    }
+
+    .demo-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+
+    .demo-hero h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .demo-hero p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .btn-wa {
+      display: inline-block;
+      background: var(--wa);
+      color: #051B0D;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    /* Secciones de muestra */
+    .demo-section {
+      position: relative;
+      padding: 72px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .demo-section-alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      max-width: 100%;
+    }
+
+    .demo-section-alt > .inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.75rem;
+      margin-bottom: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .card h3 {
+      font-family: 'Manrope', sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span class="toolbar-label">Paletas:</span>
+    <button class="palette-btn active" data-palette="grafito">1. Negro + Grafito</button>
+    <button class="palette-btn" data-palette="carbon">2. Carbón + Blanco Hielo</button>
+    <button class="palette-btn" data-palette="titanio">3. Obsidiana + Titanio</button>
+    <button class="palette-btn" data-palette="mate">4. Negro Mate + Alto Contraste</button>
+  </div>
+
+  <section class="demo-hero">
+    <div class="demo-hero-bg" id="parallaxBg"></div>
+    <div class="demo-hero-fade"></div>
+    <div class="demo-hero-content">
+      <h1>Sacabollos y Pulido de Ópticas</h1>
+      <p>Scrolleá para ver el efecto parallax en el fondo y probá las 4 paletas arriba.</p>
+      <a href="#servicios-demo" class="btn-wa">Hablar por WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="demo-section" id="servicios-demo">
+    <h2>Sección Base</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Sacabollos sin pintar (PDR)</h3>
+        <p>Bollos de estacionamiento y granizo sin masilla ni repintado.</p>
+      </div>
+      <div class="card">
+        <h3>Pulido de ópticas</h3>
+        <p>Lijado progresivo, pulido fino y sellado con protección UV.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section demo-section-alt">
+    <div class="inner">
+      <h2>Sección Alternada (Contraste)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Paso 1</h3>
+          <p>Mandá una foto o video por WhatsApp.</p>
+        </div>
+        <div class="card">
+          <h3>Paso 2</h3>
+          <p>Te paso presupuesto y coordinamos turno.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const PALETTES = {
+      grafito: {
+        bg: '#0A0A0A',
+        bgAlt: '#141417',
+        card: '#1A1A1E',
+        text: '#FFFFFF',
+        muted: '#A3A3A3',
+        border: 'rgba(255, 255, 255, 0.12)'
+      },
+      carbon: {
+        bg: '#050608',
+        bgAlt: '#101318',
+        card: '#161B22',
+        text: '#F8FAFC',
+        muted: '#94A3B8',
+        border: 'rgba(148, 163, 184, 0.18)'
+      },
+      titanio: {
+        bg: '#0D0D0F',
+        bgAlt: '#18181C',
+        card: '#222228',
+        text: '#FAFAFA',
+        muted: '#B4B4BC',
+        border: 'rgba(255, 255, 255, 0.15)'
+      },
+      mate: {
+        bg: '#000000',
+        bgAlt: '#161616',
+        card: '#1F1F1F',
+        text: '#FFFFFF',
+        muted: '#B3B3B3',
+        border: 'rgba(255, 255, 255, 0.22)'
+      }
+    };
+
+    const root = document.documentElement;
+    document.querySelectorAll('.palette-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.palette-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = PALETTES[btn.dataset.palette];
+        root.style.setProperty('--bg', p.bg);
+        root.style.setProperty('--bg-alt', p.bgAlt);
+        root.style.setProperty('--card', p.card);
+        root.style.setProperty('--text', p.text);
+        root.style.setProperty('--muted', p.muted);
+        root.style.setProperty('--border', p.border);
+      });
+    });
+
+    // Parallax suave en el Hero
+    const parallaxBg = document.getElementById('parallaxBg');
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const offset = window.scrollY * 0.3;
+          parallaxBg.style.transform = `translate3d(0, ${offset}px, 0)`;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>

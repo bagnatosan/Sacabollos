@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <radialGradient id="studioGlow" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#2B323D"/>
+      <stop offset="50%" stop-color="#181C22"/>
+      <stop offset="100%" stop-color="#0A0A0A"/>
+    </radialGradient>
+    <linearGradient id="lightBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E2E8F0" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#studioGlow)"/>
+  <path d="M0 640 Q 960 420 1920 600" stroke="url(#lightBar)" stroke-width="3" fill="none"/>
+  <path d="M0 700 Q 960 480 1920 660" stroke="url(#lightBar)" stroke-width="1.5" fill="none"/>
+  <path d="M180 760 Q 960 560 1740 740" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" fill="none"/>
+</svg>
