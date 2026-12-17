@@ -63,11 +63,14 @@ document.addEventListener("DOMContentLoaded", () => {
       galleryItems.forEach((item) => {
         const rect = item.getBoundingClientRect();
         if (rect.bottom > 0 && rect.top < vh) {
-          const img = item.querySelector("img");
-          if (!img) return;
+          const imgs = item.querySelectorAll("img");
+          if (!imgs.length) return;
           const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
           const offset = progress * -24;
-          img.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.12)`;
+          const transformVal = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.12)`;
+          imgs.forEach((img) => {
+            img.style.transform = transformVal;
+          });
         }
       });
     }
@@ -112,23 +115,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 5. Botón Antes / Después en Trabajos reales
-  document.querySelectorAll(".ba-toggle").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const media = btn.closest(".gallery-media");
-      const img = media ? media.querySelector("img") : null;
-      if (!img) return;
+  // 5. Deslizador Antes / Después en Trabajos reales
+  document.querySelectorAll(".ba-slider").forEach((slider) => {
+    const range = slider.querySelector(".ba-range");
+    if (!range) return;
 
-      const isShowingAfter = btn.dataset.state === "after";
-      const nextState = isShowingAfter ? "before" : "after";
-      const nextSrc = isShowingAfter ? img.dataset.before : img.dataset.after;
+    const updatePos = () => {
+      slider.style.setProperty("--pos", `${range.value}%`);
+    };
 
-      if (nextSrc) {
-        img.src = nextSrc;
-      }
-
-      btn.dataset.state = nextState;
-      btn.setAttribute("aria-pressed", String(nextState === "after"));
-    });
+    range.addEventListener("input", updatePos);
+    updatePos();
   });
 });
